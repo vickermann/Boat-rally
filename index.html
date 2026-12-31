@@ -28,7 +28,8 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 #hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 0 #0b2f3f99,0 0 14px #0b2f3f80;opacity:0;transition:opacity .5s}
 .on #hud{opacity:1}
 #lap{padding:calc(var(--t) + 14px) 16px 0 calc(var(--l) + 16px);display:flex;flex-direction:column;align-items:flex-start;gap:9px}#best:empty{display:none}#time{font-size:44px}
-#top{position:absolute;right:calc(var(--r) + 14px);top:calc(var(--t) + 14px);display:flex;gap:8px;z-index:3}
+#top{position:absolute;right:calc(var(--r) + 14px);top:calc(var(--t) + 14px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;z-index:3}
+@media(max-width:600px){#top{max-width:200px}}
 #top button{height:44px;width:44px;padding:10px;border-radius:22px}
 #top svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=true] .x,#snd[aria-pressed=false] .w,#mood .d,.tarde #mood .s{display:none}.tarde #mood .d{display:block}
@@ -70,7 +71,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
   <div id="lap"><div id="time" class="big">0:00.0</div><div id="gate">Cruza la primera puerta</div><div id="speed"><span id="kmh" class="big">0</span> km/h</div><div id="best"></div></div>
   <div id="msg" class="big" role="status"></div>
 </div>
-<div id="top"><button id="full" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="reset" class="play" aria-label="Volver a la última puerta"><svg viewBox="0 0 24 24"><path d="M5 11a7.5 7.5 0 1 1 1.6 6M5 4.5V11h6.5"/></svg></button><button id="snd" class="play" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button id="mood" aria-label="Cambiar a atardecer"><svg viewBox="0 0 24 24"><path class="s" d="M3 18.500h18M6.500 18.500a5.500 5.500 0 0 1 11 0M12 9V5.500M4.500 11.500l2 1.500M19.500 11.500l-2 1.500"/><path class="d" d="M12 7.500a4.500 4.500 0 1 0 .01 0M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div>
+<div id="top"><button id="full" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="reset" class="play" aria-label="Volver a la última puerta"><svg viewBox="0 0 24 24"><path d="M12 6.200c1.800 1.700 2.400 3.500 2.400 5.300v5.700H9.600v-5.700c0-1.800.600-3.600 2.400-5.300z" fill="currentColor" stroke-width=".6"/><path stroke-width="2" d="M16.060 3.300A9.600 9.600 0 0 1 21.020 15M7.940 20.700A9.600 9.600 0 0 1 2.980 9"/><path stroke-width=".8" fill="currentColor" d="M19.700 18.700l-.900-4.300 4.500 1.600zM4.300 5.300l.900 4.300L.700 8z"/></svg></button><button id="restart" class="play" aria-label="Reiniciar desde la salida"><svg viewBox="0 0 24 24"><path d="M5 21.500V3.500h15v10.500H5"/><path d="M5 3.500h5v5.250H5zM15 3.500h5v5.250h-5zM10 8.750h5V14h-5z" fill="currentColor" stroke="none"/></svg></button><button id="snd" class="play" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button id="mood" aria-label="Cambiar a atardecer"><svg viewBox="0 0 24 24"><path class="s" d="M3 18.500h18M6.500 18.500a5.500 5.500 0 0 1 11 0M12 9V5.500M4.500 11.500l2 1.500M19.500 11.500l-2 1.500"/><path class="d" d="M12 7.500a4.500 4.500 0 1 0 .01 0M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div>
 <div id="pad" aria-hidden="true"><div id="rail"><div id="knob"></div></div></div>
 <button id="brake">Freno</button><button id="gas">Acelerar</button>
 <div id="intro"><h1 class="big">Boat Rally</h1><p id="how">Pasa entre las boyas y completa la vuelta lo más rápido que puedas.</p><p id="tip" hidden>Para jugar en pantalla completa, agrega esta página a tu pantalla de inicio.</p><button id="go" class="big" disabled>Cargando…</button></div>
@@ -499,7 +500,9 @@ const gateTxt=()=>$('gate').textContent=S.t0==null?'Cruza la primera puerta':`Pu
 function gateCheck(){const g=gates[S.next],s=side(),lat=abs((S.x-g.p.x)*g.d.z-(S.z-g.p.z)*g.d.x);
  if(S.prev<0&&s>=0&&s<8&&lat<60){const miss=S.t0!=null&&lat>GW+1;if(miss)S.t0-=3;if(S.next==0){if(S.t0!=null){const l=time-S.t0,rec=!S.best||l<S.best;if(rec){S.best=l;try{localStorage.setItem('boat-rally-best',l)}catch(e){}}say((rec?'Mejor vuelta: ':'Vuelta: ')+fmt(l));bestTxt()}else say('¡Arranca!');S.t0=time}
   S.last=S.next;S.next=(S.next+1)%NG;S.prev=side();if(miss)say('Puerta fallada: +3 s');else ding();gateTxt()}else S.prev=s}
-function reset(){spawn(S.last);S.next=(S.last+1)%NG;S.prev=side();camInit=0}
+function reset(){spawn(S.last);S.next=(S.last+1)%NG;S.prev=side();camInit=0;say(S.last<0?'De vuelta a la salida':'De vuelta a la puerta '+(S.last||NG))}
+/* Reinicia la partida: salida, reloj en cero (arranca al cruzar la primera puerta); la mejor vuelta se conserva */
+function restart(){S.next=0;S.last=-1;S.t0=null;spawn(-1);S.sp=S.pit=S.rol=S.dp=S.dr=S.slam=S.air=0;camInit=0;gateTxt();say('Vuelta reiniciada')}
 spawn(-1);
 
 /* ---------- Sonido ---------- */
@@ -513,7 +516,7 @@ function ding(){if(!A)return;const t=A.c.currentTime;[660,990].forEach((q,i)=>{c
 
 /* ---------- Controles ---------- */
 const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'u'};
-addEventListener('keydown',e=>{if(e.code=='KeyR'&&playing)reset();if(!playing&&e.code=='Enter'&&e.target==document.body)start();const k=KEY[e.code];if(k&&playing){inp[k]=1;e.preventDefault()}});
+addEventListener('keydown',e=>{if(e.code=='KeyR'&&playing)reset();if(e.code=='KeyT'&&playing&&!e.repeat)restart();if(!playing&&e.code=='Enter'&&e.target==document.body)start();const k=KEY[e.code];if(k&&playing){inp[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KEY[e.code];if(k)inp[k]=0});
 const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);inp[k]=1;b.classList.add('dn')});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{inp[k]=0;b.classList.remove('dn')})};
 hold('gas','gas');hold('brake','brk');
@@ -525,9 +528,9 @@ addEventListener('blur',()=>{for(const k in inp)inp[k]=0;knob(0)});
 for(const n of['touchmove','gesturestart','dblclick','contextmenu'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 const touch=on=>document.body.classList.toggle('touch',on);touch(matchMedia('(pointer:coarse)').matches);
 addEventListener('pointerdown',e=>{if(e.pointerType=='touch')touch(true)},true);
-const how=()=>$('how').textContent='Pasa entre las boyas y completa la vuelta lo más rápido que puedas. '+(document.body.classList.contains('touch')?'Gira con el pulgar izquierdo y acelera con el derecho.':'Maneja con las flechas o WASD. La tecla R te regresa a la última puerta.');how();
+const how=()=>$('how').textContent='Pasa entre las boyas y completa la vuelta lo más rápido que puedas. '+(document.body.classList.contains('touch')?'Gira con el pulgar izquierdo y acelera con el derecho.':'Maneja con las flechas o WASD. R te regresa a la última puerta y T reinicia la vuelta.');how();
 function start(){playing=true;S.prev=side();document.body.classList.add('on');audio();bestTxt();gateTxt();$('go').blur()}
-$('go').onclick=start;$('reset').onclick=e=>{reset();e.currentTarget.blur()};
+$('go').onclick=start;$('restart').onclick=e=>{restart();e.currentTarget.blur()};$('reset').onclick=e=>{reset();e.currentTarget.blur()};
 $('snd').onclick=e=>{sndOn=!sndOn;if(A){A.c.resume();A.m.gain.value=sndOn?.5:0}e.currentTarget.setAttribute('aria-pressed',sndOn);e.currentTarget.blur()};
 $('mood').onclick=e=>{from={};for(const c of COL)from[c]=cur[c].clone();for(const c of['el','li','env','ex'])from[c]=cur[c];moodName=moodName=='dia'?'tarde':'dia';moodK=0;document.documentElement.classList.toggle('tarde',moodName=='tarde');barColor();e.currentTarget.setAttribute('aria-label',moodName=='dia'?'Cambiar a atardecer':'Cambiar a mediodía');e.currentTarget.blur()};
 /* Pantalla completa del navegador donde exista (computadora, Android, iPad); el iPhone no la ofrece a páginas */

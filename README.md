@@ -3,7 +3,7 @@
 Carrera de lanchas entre islas, contra reloj. Funciona en el navegador, en teléfono y computadora.
 
 - **Teléfono:** gira con el pulgar izquierdo y acelera con el derecho.
-- **Computadora:** flechas o WASD; la tecla R regresa a la última puerta.
+- **Computadora:** flechas o WASD; R regresa a la última puerta y T reinicia la vuelta.
 
 ## Pantalla completa en iPhone
 
