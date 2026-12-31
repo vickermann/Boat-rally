@@ -1,1 +1,15 @@
-# Boat-rally
+# Boat Rally
+
+Carrera de lanchas entre islas, contra reloj. Funciona en el navegador, en teléfono y computadora.
+
+- **Teléfono:** gira con el pulgar izquierdo y acelera con el derecho.
+- **Computadora:** flechas o WASD; la tecla R regresa a la última puerta.
+
+## Pantalla completa en iPhone
+
+Abre la página en Safari y agrégala a la pantalla de inicio. Al abrirla desde el ícono ocupa toda la pantalla.
+
+## Desarrollo
+
+Es un sitio estático sin compilación: `index.html` más las carpetas `vendor` (three.js 0.180), `fonts` e `icons`.
+Para probarlo: `python3 -m http.server` y abrir `http://localhost:8000`.
