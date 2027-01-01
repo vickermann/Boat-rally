@@ -2,8 +2,8 @@
 
 Carrera de lanchas entre islas, contra reloj. Funciona en el navegador, en teléfono y computadora.
 
-- **Teléfono:** gira con el pulgar izquierdo y acelera con el derecho.
-- **Computadora:** flechas o WASD; R regresa a la última puerta y T reinicia la vuelta.
+- **Teléfono:** gira con el pulgar izquierdo y acelera con el derecho. Los aros dorados llenan el turbo.
+- **Computadora:** flechas o WASD; R regresa a la última puerta y T reinicia la vuelta. Shift usa el turbo.
 
 ## Pantalla completa en iPhone
 
