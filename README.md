@@ -1,4 +1,4 @@
-# Boat Rally
+# The Otter Boat
 
 Carrera de lanchas entre islas, contra reloj. Funciona en el navegador, en teléfono y computadora.
 

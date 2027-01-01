@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Boat Rally</title>
+<title>The Otter Boat</title>
 <meta name="description" content="Carrera de lanchas entre islas, contra reloj.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Boat Rally">
+<meta name="apple-mobile-web-app-title" content="Otter Boat">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 #gas.dn,#brake.dn{transform:scale(.93);filter:brightness(1.15)}
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 calc(var(--r) + 24px) calc(var(--b) + 36px) calc(var(--l) + 24px);gap:14px;z-index:1;
  background:linear-gradient(#0b2f3f00 45%,#0b2f3fb8);transition:opacity .5s}
-#intro h1{font-size:clamp(52px,15vw,104px);text-shadow:0 4px 0 #0b2f3f80}
+#intro h1{font-size:clamp(44px,15.5vw,104px);line-height:.9;white-space:nowrap;text-shadow:0 4px 0 #0b2f3f80}#intro h1 small{font-size:.56em}#intro h1 b{font-weight:inherit;color:#ffc928}
 #intro p{font-size:20px;max-width:31em}
 #intro #tip{font-size:17px;opacity:.85}
 #go{background:var(--coral);color:#fff;font-size:26px;height:60px;padding:0 34px;border-radius:30px}
@@ -65,7 +65,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
  .touch #lap{display:inline-grid;grid-template-columns:auto auto;gap:4px 22px;align-items:baseline}#speed{grid-area:1/2}#gate{grid-area:2/1}#best{grid-area:2/2}#lap{padding-top:calc(var(--t) + 10px)}#top{top:calc(var(--t) + 10px)}#time{font-size:36px}#msg{font-size:36px;top:calc(var(--t) + 74px)}
  #pad{height:66%}#rail{bottom:calc(var(--b) + 16px);width:164px}#gas{bottom:calc(var(--b) + 12px)}#brake{bottom:calc(var(--b) + 24px);right:calc(var(--r) + 136px)}.touch #turbo{bottom:calc(var(--b) + 126px)}#tb{grid-area:3/1/4/3}
  #intro{justify-content:center;gap:12px;padding-top:calc(var(--t)*.6);padding-bottom:var(--b);background:linear-gradient(90deg,#0b2f3fc4,#0b2f3f80 34%,#0b2f3f00 58%)}
- #intro h1{font-size:clamp(48px,17vh,68px)}#intro p{font-size:18px;max-width:min(40vw,21em)}#go{height:54px;font-size:24px}}
+ #intro h1{font-size:clamp(48px,18vh,72px)}#intro p{font-size:18px;max-width:min(40vw,21em)}#go{height:54px;font-size:24px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head><body>
@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 <div id="top"><button id="full" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="reset" class="play" aria-label="Volver a la última puerta"><svg viewBox="0 0 24 24"><path d="M12 6.200c1.800 1.700 2.400 3.500 2.400 5.300v5.700H9.600v-5.700c0-1.800.600-3.600 2.400-5.300z" fill="currentColor" stroke-width=".6"/><path stroke-width="2" d="M16.060 3.300A9.600 9.600 0 0 1 21.020 15M7.940 20.700A9.600 9.600 0 0 1 2.980 9"/><path stroke-width=".8" fill="currentColor" d="M19.700 18.700l-.900-4.300 4.500 1.600zM4.300 5.300l.900 4.300L.700 8z"/></svg></button><button id="restart" class="play" aria-label="Reiniciar desde la salida"><svg viewBox="0 0 24 24"><path d="M5 21.500V3.500h15v10.500H5"/><path d="M5 3.500h5v5.250H5zM15 3.500h5v5.250h-5zM10 8.750h5V14h-5z" fill="currentColor" stroke="none"/></svg></button><button id="snd" class="play" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button id="mood" aria-label="Cambiar a atardecer"><svg viewBox="0 0 24 24"><path class="s" d="M3 18.500h18M6.500 18.500a5.500 5.500 0 0 1 11 0M12 9V5.500M4.500 11.500l2 1.500M19.500 11.500l-2 1.500"/><path class="d" d="M12 7.500a4.500 4.500 0 1 0 .01 0M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div>
 <div id="pad" aria-hidden="true"><div id="rail"><div id="knob"></div></div></div>
 <button id="turbo" class="big">Turbo</button><button id="brake">Freno</button><button id="gas">Acelerar</button>
-<div id="intro"><h1 class="big">Boat Rally</h1><p id="how">Pasa entre las boyas y completa la vuelta lo más rápido que puedas.</p><p id="tip" hidden>Para jugar en pantalla completa, agrega esta página a tu pantalla de inicio.</p><button id="go" class="big" disabled>Cargando…</button></div>
+<div id="intro"><h1 class="big"><small>The</small><br><b>Otter</b> Boat</h1><p id="how">Pasa entre las boyas y completa la vuelta lo más rápido que puedas.</p><p id="tip" hidden>Para jugar en pantalla completa, agrega esta página a tu pantalla de inicio.</p><button id="go" class="big" disabled>Cargando…</button></div>
 
 <script type="module">
 const $=i=>document.getElementById(i);
